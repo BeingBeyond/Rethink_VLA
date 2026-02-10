@@ -1,0 +1,55 @@
+libero_posttrain:
+  dataset_names:
+  - libero_spatial
+  - libero_object
+  - libero_goal
+  - libero_10
+  data_config_names:
+  - "libero_nonorm_abs"
+  - "libero_nonorm_abs"
+  - "libero_nonorm_abs"
+  - "libero_nonorm_abs"
+  embodiment_tags: 
+  - "new_embodiment"
+  - "new_embodiment"
+  - "new_embodiment"
+  - "new_embodiment"
+  sampling_strategy: "step" # 'step' or 'trajectory'
+  video_backend: "torchvision_av"
+  vit_transform_args:
+    type: "beingh"
+    pad2square: false
+    use_thumbnail: false
+    dynamic_image_size: false
+    min_dynamic_patch: 1 
+    max_dynamic_patch: 12
+    min_num_frame: 8  # for video data
+    max_num_frame: 32
+    normalize_type: "imagenet"
+    min_image_size: 256
+    max_image_size: 256
+    image_stride: 14
+    use_dynamic_size: false
+    use_color_jitter: true
+    use_coarse_dropout: false
+  frame_step_size: 
+  - 1
+  - 1
+  - 1
+  - 1
+  num_used_episodes_per_task:
+  - 5
+  - 5
+  - 5
+  - 5
+  num_used_episodes_per_dataset:
+  - -1
+  - -1
+  - -1
+  - -1
+  num_used_frames_per_dataset:
+  - -1
+  - -1
+  - -1
+  - -1
+  weight: 1

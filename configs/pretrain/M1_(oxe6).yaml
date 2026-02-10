@@ -1,0 +1,64 @@
+# ROBOT CONTROL
+robot_pretrain:
+  dataset_names:
+  - droid
+  - bridge_orig
+  - bc_z
+  - language_table
+  - fractal                 # 5
+  - kuka
+  data_config_names:
+  - oxe_droid_world_abs_aa
+  - oxe_bridge_world_abs_aa
+  - oxe_bcz_world_abs_aa
+  - oxe_language_table_world_abs_aa
+  - oxe_fractal_world_abs_aa          # 5
+  - oxe_kuka_world_abs_aa
+  embodiment_tags: 
+  - "franka_gripper"
+  - "windowx_1d-gripper"
+  - "google-robot_gripper"
+  - "xarm_gripper"
+  - "google-robot_gripper" # 5
+  - "kuka-iiwa_gripper"
+  sampling_strategy: "step" # 'step' or 'trajectory'
+  video_backend: "torchvision_av"
+  vit_transform_args:
+    type: "beingh"
+    pad2square: false
+    use_thumbnail: false
+    dynamic_image_size: false
+    min_dynamic_patch: 1 
+    max_dynamic_patch: 12
+    min_num_frame: 8  # for video data
+    max_num_frame: 32
+    normalize_type: "imagenet"
+    min_image_size: 256
+    max_image_size: 256
+    image_stride: 14
+    use_dynamic_size: false
+    use_color_jitter: true
+    use_coarse_dropout: false
+  is_mandatory: false
+  frame_step_size: 
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1 # OXE
+  num_used_frames_per_dataset:
+  - 27_044_326
+  - 1_893_026
+  - 5_471_693
+  - 7_045_476
+  - 3_786_400
+  - 2_455_879   # oxe=47.69m
+  num_used_episodes_per_dataset:
+  - 92_233
+  - 53_192
+  - 39_350
+  - 442_226
+  - 87_212
+  - 209_880 # OXE
+  weight: 1
